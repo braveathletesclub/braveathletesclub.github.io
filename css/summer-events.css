@@ -3531,3 +3531,11 @@
     max-width: 100%;
   }
 }
+.sponsor-gift-list p {
+  margin: 0 0 14px;
+  line-height: 1.8;
+}
+
+.sponsor-gift-list strong {
+  color: #8a3b12;
+}
