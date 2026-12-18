@@ -3539,3 +3539,25 @@
 .sponsor-gift-list strong {
   color: #8a3b12;
 }
+.menard-sponsor-photo {
+  max-width: 380px;
+}
+
+.menard-sponsor-photo img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
+}
+
+@media (max-width: 760px) {
+  .menard-sponsor-photo,
+  .menard-sponsor-photo img {
+    max-width: 100%;
+  }
+}
