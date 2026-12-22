@@ -70,433 +70,546 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      --bg:#f3f4ff;
-      --surface:#ffffff;
-      --ink:#111827;
-      --accent:#ff8800;
-      --muted:#6b7280;
-      --nav-bg:rgba(255,255,255,0.9);
-    }
+  :root {
+    --bg:#f3f4ff;
+    --surface:#ffffff;
+    --ink:#111827;
+    --accent:#ff8800;
+    --muted:#6b7280;
+    --nav-bg:rgba(255,255,255,0.9);
+  }
 
-    *{box-sizing:border-box;}
+  *{ box-sizing:border-box; }
 
-    body{
-      margin:0;
-      font-family:"Noto Sans JP",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      color:var(--ink);
-      background:var(--bg);
-    }
+  html, body{
+    overflow-x:hidden;
+  }
 
-    a{color:var(--accent);text-decoration:none;}
-    a:hover{text-decoration:underline;}
+  body{
+    margin:0;
+    font-family:"Noto Sans JP",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+  }
 
-    .container{
-      max-width:1100px;
-      margin:0 auto;
-      padding:0 20px;
-    }
+  a{
+    color:var(--accent);
+    text-decoration:none;
+  }
 
-    header.site-header{
-      position:sticky;
-      top:0;
-      z-index:50;
-      backdrop-filter:blur(10px);
-      background:var(--nav-bg);
-      border-bottom:1px solid #e5e7eb;
-    }
+  a:hover{
+    text-decoration:underline;
+  }
 
+  .container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  /* Header */
+  header.site-header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(10px);
+    background:var(--nav-bg);
+    border-bottom:1px solid #e5e7eb;
+  }
+
+  .site-header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:72px;
+    gap:24px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:0;
+  }
+
+  .brand img{
+    height:60px;
+    border-radius:18px;
+  }
+
+  .brand small{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+
+  nav.main-nav{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    font-size:15px;
+  }
+
+  nav.main-nav a{
+    position:relative;
+    padding:4px 0;
+    white-space:nowrap;
+    color:var(--ink);
+  }
+
+  nav.main-nav a.active{
+    font-weight:600;
+  }
+
+  nav.main-nav a.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-4px;
+    width:100%;
+    height:2px;
+    border-radius:999px;
+    background:var(--accent);
+  }
+
+  nav.main-nav span.lang{
+    font-size:14px;
+    color:var(--muted);
+    margin-left:8px;
+  }
+
+  nav.main-nav span.lang a{
+    color:var(--accent);
+  }
+
+  main{
+    padding:32px 0 60px;
+  }
+
+  h1{
+    font-size:clamp(28px,4vw,40px);
+    margin-bottom:10px;
+  }
+
+  h2{
+    font-size:22px;
+    margin-top:40px;
+    margin-bottom:12px;
+  }
+
+  p{
+    line-height:1.8;
+    margin:0 0 12px;
+  }
+
+  .lead{
+    color:var(--muted);
+  }
+
+  /* Hero */
+  .hero{
+    margin-top:8px;
+  }
+
+  .hero-inner{
+    background:linear-gradient(135deg,#e0f2fe,#fdf2ff);
+    border-radius:32px;
+    padding:28px 24px;
+    display:grid;
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+    gap:24px;
+    align-items:center;
+  }
+
+  .hero-copy p{
+    color:var(--muted);
+    font-size:15px;
+  }
+
+  .hero-logo{
+    text-align:center;
+  }
+
+  .hero-logo img{
+    width:100%;
+    max-width:360px;
+    border-radius:24px;
+    box-shadow:0 18px 35px rgba(15,23,42,0.18);
+    background:#fff;
+  }
+
+  .hero-buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:18px;
+  }
+
+  .btn-main{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 18px;
+    border-radius:999px;
+    background:#111827;
+    color:#fff;
+    font-weight:600;
+    border:none;
+  }
+
+  .btn-main.secondary{
+    background:#fff;
+    color:#111827;
+    border:1px solid #e5e7eb;
+  }
+
+  /* Sections */
+  section{
+    padding:28px 0;
+  }
+
+  .grid{
+    display:grid;
+    gap:16px;
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .card{
+    background:var(--surface);
+    border-radius:18px;
+    padding:18px 20px;
+    border:1px solid #e5e7eb;
+  }
+
+  .card h3{
+    margin:0 0 6px;
+    font-size:18px;
+  }
+
+  .card p{
+    margin:0;
+    color:var(--muted);
+  }
+
+  .card-link{
+    display:block;
+    color:inherit;
+    text-decoration:none;
+  }
+
+  /* Event card */
+  .event-wrap{
+    margin:24px 0;
+  }
+
+  .event-header{
+    font-weight:700;
+    margin-bottom:8px;
+  }
+
+  .event-card{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:16px;
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    background:#fff;
+    flex-wrap:wrap;
+  }
+
+  .event-thumb img{
+    width:140px;
+    height:auto;
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+    display:block;
+  }
+
+  .event-body{
+    flex:1;
+    min-width:0;
+  }
+
+  .event-title{
+    font-weight:700;
+    margin-bottom:4px;
+  }
+
+  .event-meta{
+    color:#6b7280;
+  }
+
+  .event-actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .btn-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px;
+    border-radius:999px;
+    background:#fff;
+    color:#111827;
+    border:1px solid #e5e7eb;
+    font-weight:600;
+    text-decoration:none;
+  }
+
+  .btn-pill.primary{
+    background:#111827;
+    color:#fff;
+    border-color:#111827;
+  }
+
+  /* News highlight card */
+  .news-highlight{
+    margin-top:20px;
+  }
+
+  .news-highlight-inner{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:12px 16px;
+    border-radius:16px;
+    border:1px solid #e5e7eb;
+    background:#fff;
+    text-decoration:none;
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+
+  .news-highlight-inner:hover{
+    text-decoration:none;
+    box-shadow:0 8px 20px rgba(15,23,42,.08);
+    transform:translateY(-1px);
+  }
+
+  .news-thumb img{
+    width:112px;
+    height:auto;
+    border-radius:12px;
+    display:block;
+  }
+
+  .news-text-label{
+    font-size:11px;
+    color:#6b7280;
+    margin:0 0 4px;
+  }
+
+  .news-text-title{
+    font-size:16px;
+    font-weight:700;
+    margin:0 0 4px;
+    color:#111827;
+  }
+
+  .news-text-meta{
+    font-size:13px;
+    color:#6b7280;
+    margin:0;
+  }
+
+  .early-bird-image{
+    width:100%;
+    max-width:720px;
+    height:auto;
+    display:block;
+    margin:16px auto;
+    border-radius:16px;
+  }
+
+  /* Footer */
+  footer{
+    border-top:1px solid #e5e7eb;
+    padding:24px 0 40px;
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    background:#ffffffcc;
+    backdrop-filter:blur(6px);
+  }
+
+  .socials a{
+    margin-right:12px;
+  }
+
+  @media (max-width:900px){
     .site-header-inner{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      height:72px;
-      gap:24px;
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      min-width:0;
-    }
-
-    .brand img{
-      height:60px;
-      border-radius:18px;
-    }
-
-    .brand small{
-      display:block;
-      font-size:12px;
-      color:var(--muted);
-      white-space:nowrap;
+      flex-direction:column;
+      align-items:flex-start;
+      height:auto;
+      gap:10px;
+      padding:10px 0 12px;
     }
 
     nav.main-nav{
+      width:100%;
       display:flex;
-      align-items:center;
-      gap:20px;
-      font-size:15px;
       flex-wrap:wrap;
+      gap:8px 14px;
+      row-gap:6px;
+      font-size:14px;
+      line-height:1.2;
     }
 
     nav.main-nav a{
-      position:relative;
-      padding:4px 0;
       white-space:nowrap;
-      color:var(--ink);
-    }
-
-    nav.main-nav a.active{font-weight:600;}
-
-    nav.main-nav a.active::after{
-      content:"";
-      position:absolute;
-      left:0;
-      bottom:-4px;
-      width:100%;
-      height:2px;
-      border-radius:999px;
-      background:var(--accent);
     }
 
     nav.main-nav span.lang{
-      font-size:14px;
-      color:var(--muted);
-      margin-left:8px;
-    }
-
-    nav.main-nav span.lang a{
-      color:var(--accent);
-    }
-
-    main{
-      padding:32px 0 60px;
-    }
-
-    h1{
-      font-size:clamp(28px,4vw,40px);
-      margin-bottom:10px;
-    }
-
-    h2{
-      font-size:22px;
-      margin-top:40px;
-      margin-bottom:12px;
-    }
-
-    p{
-      line-height:1.8;
-      margin:0 0 12px;
-    }
-
-    .hero{
-      margin-top:8px;
+      margin-left:0;
     }
 
     .hero-inner{
-      background:linear-gradient(135deg,#e0f2fe,#fdf2ff);
-      border-radius:32px;
-      padding:28px 24px;
-      display:grid;
-      grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
-      gap:24px;
-      align-items:center;
-    }
-
-    .hero-copy p{
-      color:var(--muted);
-      font-size:15px;
-    }
-
-    .hero-logo{
-      text-align:center;
-    }
-
-    .hero-logo img{
-      width:100%;
-      max-width:360px;
-      border-radius:24px;
-      box-shadow:0 18px 35px rgba(15,23,42,0.18);
-      background:#fff;
-    }
-
-    .hero-buttons{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-top:18px;
-    }
-
-    .btn-main{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:10px 18px;
-      border-radius:999px;
-      background:#111827;
-      color:#fff;
-      font-weight:600;
-      border:none;
-      text-decoration:none;
-    }
-
-    .btn-main:hover{
-      text-decoration:none;
-    }
-
-    .btn-main.secondary{
-      background:#fff;
-      color:#111827;
-      border:1px solid #e5e7eb;
-    }
-
-    section{
-      padding:28px 0;
+      grid-template-columns:minmax(0,1fr);
     }
 
     .grid{
-      display:grid;
-      gap:16px;
-      grid-template-columns:repeat(3,1fr);
+      grid-template-columns:minmax(0,1fr);
     }
 
-    .card{
-      background:var(--surface);
-      border-radius:18px;
-      padding:18px 20px;
-      border:1px solid #e5e7eb;
+    .brand img{
+      height:52px;
+    }
+  }
+
+  @media (max-width:780px){
+    .event-card{
+      flex-direction:column;
+      align-items:flex-start;
     }
 
-    .card h3{
-      margin:0 0 6px;
-      font-size:18px;
+    .event-thumb img{
+      width:100%;
+      max-width:420px;
     }
 
-    .card p{
-      margin:0;
-      color:var(--muted);
-    }
-
-    .card-link{
-      text-decoration:none;
-      color:inherit;
-      display:block;
-      transition:transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card-link:hover{
-      text-decoration:none;
-      transform:translateY(-3px);
-      box-shadow:0 12px 25px rgba(0,0,0,0.08);
-    }
-
-    /* News cards */
-    .news-highlight{
-      margin-top:20px;
+    .event-actions{
+      width:100%;
     }
 
     .news-highlight-inner{
-      display:flex;
-      align-items:center;
-      gap:16px;
-      padding:12px 16px;
-      border-radius:16px;
-      border:1px solid #e5e7eb;
-      background:#ffffff;
-      text-decoration:none;
-      color:inherit;
-      transition:all 0.2s ease;
-    }
-
-    .news-highlight-inner:hover{
-      text-decoration:none;
-      transform:translateY(-3px);
-      box-shadow:0 12px 25px rgba(0,0,0,0.08);
-    }
-
-    .news-thumb{
-      flex:0 0 140px;
-      width:140px;
-      max-width:100%;
+      flex-direction:column;
+      align-items:flex-start;
     }
 
     .news-thumb img{
       width:100%;
-      height:84px;
-      object-fit:cover;
-      border-radius:12px;
-      border:1px solid #e5e7eb;
-      display:block;
-      background:#fff;
+      max-width:420px;
     }
 
-    .news-text{
-      flex:1;
-      min-width:0;
-    }
-
-    .news-text-label{
-      font-size:11px;
-      color:#6b7280;
-      margin:0 0 4px;
-    }
-
-    .news-text-title{
-      font-size:16px;
-      font-weight:700;
-      margin:0 0 4px;
-      color:#111827;
-    }
-
-    .news-text-meta{
-      font-size:13px;
-      color:#6b7280;
-      margin:0;
-      line-height:1.7;
-    }
-
-    /* Spring feature */
-    .spring-feature-card{
-      display:flex;
-      gap:20px;
-      align-items:center;
-      background:#fff;
-      border:1px solid #e5e7eb;
-      border-radius:22px;
-      padding:18px;
-      margin-top:18px;
-    }
-
-    .spring-feature-thumb{
-      flex:0 0 260px;
-    }
-
-    .spring-feature-thumb img{
+    .early-bird-image{
       width:100%;
+      max-width:360px;
       height:auto;
       display:block;
+      margin:16px auto;
       border-radius:16px;
-      border:1px solid #e5e7eb;
     }
-
-    .spring-feature-body{
-      flex:1;
-      min-width:0;
-    }
-
-    .spring-feature-label{
-      display:inline-block;
-      font-size:12px;
-      font-weight:700;
-      color:#9a3412;
-      background:#ffedd5;
-      border-radius:999px;
-      padding:4px 10px;
-      margin:0 0 8px;
-    }
-
-    .spring-feature-body h3{
-      margin:0 0 10px;
-      font-size:24px;
-      line-height:1.4;
-      color:#111827;
-    }
-
-    .spring-feature-body p{
-      margin:0 0 12px;
-    }
-
-    .spring-feature-actions{
-      margin-top:8px;
-    }
-
-    footer{
-      border-top:1px solid #e5e7eb;
-      padding:24px 0 40px;
-      text-align:center;
-      font-size:12px;
-      color:var(--muted);
-      background:#ffffffcc;
-      backdrop-filter:blur(6px);
-    }
-
-    .socials a{
-      margin-right:12px;
-    }
-
-    @media (max-width:900px){
-      .site-header-inner{
-        flex-direction:column;
-        align-items:flex-start;
-        height:auto;
-        padding:10px 0 12px;
-        gap:10px;
-      }
-
-      nav.main-nav{
-        flex-wrap:wrap;
-        row-gap:6px;
-      }
-
-      .hero-inner{
-        grid-template-columns:minmax(0,1fr);
-      }
-
-      .grid{
-        grid-template-columns:minmax(0,1fr);
-      }
-
-      .brand img{
-        height:52px;
-      }
-    }
-
-    @media (max-width:780px){
-      .news-highlight-inner{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-
-      .news-thumb{
-        width:100%;
-        flex:0 0 auto;
-      }
-
-      .news-thumb img{
-        width:100%;
-        max-width:420px;
-        height:160px;
-      }
-
-      .spring-feature-card{
-        flex-direction:column;
-        align-items:flex-start;
-        padding:16px;
-      }
-
-      .spring-feature-thumb{
-        width:100%;
-        flex:0 0 auto;
-      }
-
-      .spring-feature-thumb img{
-        width:100%;
-        max-width:360px;
-        margin:0 auto;
-      }
-
-      .spring-feature-body h3{
-        font-size:22px;
-      }
-    }
+  }
  
-    /* ==============================
-   English autumn top events
+  /* ==============================
+   Class schedule image block
    ============================== */
 
-.en-autumn-event {
+.class-schedule-block {
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 24px;
+  padding: 28px 24px 30px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+.class-schedule-block h2,
+.class-schedule-block h3 {
+  margin: 0 0 12px;
+  color: #0f2f4a;
+}
+
+.class-schedule-block p {
+  color: #475569;
+  line-height: 1.8;
+}
+
+.class-schedule-image-link {
+  display: block;
+  margin-top: 18px;
+  text-decoration: none;
+}
+
+.class-schedule-image {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid #f3d1de;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10);
+  background: #ffffff;
+}
+
+.class-schedule-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.class-schedule-note {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: #64748b;
+}
+
+/* 既存ボタンがない場合用 */
+.btn-pill.ghost {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid #00a6a6;
+  color: #007b8a;
+  background: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.btn-pill.ghost:hover {
+  background: #f0fdff;
+}
+
+/* スマホ対応 */
+@media (max-width: 760px) {
+  .class-schedule-block {
+    padding: 22px 16px 24px;
+    border-radius: 20px;
+  }
+
+  .class-schedule-image {
+    border-radius: 14px;
+  }
+
+  .class-schedule-actions {
+    flex-direction: column;
+  }
+
+  .class-schedule-actions .btn-pill,
+  .class-schedule-actions .btn-pill.ghost {
+    width: 100%;
+    text-align: center;
+  }
+}
+  /* ==============================
+   Autumn top event section
+   ============================== */
+
+.autumn-top-event {
   max-width: 1120px;
   margin: 56px auto;
   padding: 34px 22px 38px;
@@ -506,12 +619,12 @@
   box-shadow: 0 18px 46px rgba(120, 72, 24, 0.08);
 }
 
-.en-autumn-head {
+.autumn-top-head {
   text-align: center;
   margin-bottom: 28px;
 }
 
-.en-autumn-label {
+.autumn-top-label {
   display: inline-block;
   margin-bottom: 10px;
   padding: 6px 16px;
@@ -523,7 +636,7 @@
   letter-spacing: 0.05em;
 }
 
-.en-autumn-head h2 {
+.autumn-top-head h2 {
   margin: 0 0 10px;
   color: #3b2f1f;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
@@ -531,7 +644,7 @@
   font-weight: 900;
 }
 
-.en-autumn-head p {
+.autumn-top-head p {
   margin: 0 auto;
   max-width: 760px;
   color: #475569;
@@ -539,13 +652,13 @@
   line-height: 1.8;
 }
 
-.en-autumn-cards {
+.autumn-top-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 
-.en-autumn-card {
+.autumn-top-card {
   display: block;
   overflow: hidden;
   background: #ffffff;
@@ -557,27 +670,27 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.en-autumn-card:hover {
+.autumn-top-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 18px 42px rgba(120, 72, 24, 0.14);
 }
 
-.en-autumn-img {
+.autumn-top-img {
   background: #fffaf3;
   border-bottom: 1px solid #f1dec7;
 }
 
-.en-autumn-img img {
+.autumn-top-img img {
   width: 100%;
   height: auto;
   display: block;
 }
 
-.en-autumn-text {
+.autumn-top-text {
   padding: 22px 22px 24px;
 }
 
-.en-autumn-text span {
+.autumn-top-text span {
   display: inline-block;
   margin-bottom: 10px;
   padding: 5px 12px;
@@ -588,12 +701,12 @@
   font-weight: 800;
 }
 
-.en-autumn-card.karuta .en-autumn-text span {
+.autumn-top-card.karuta .autumn-top-text span {
   background: #f0fdf4;
   color: #15803d;
 }
 
-.en-autumn-text h3 {
+.autumn-top-text h3 {
   margin: 0 0 10px;
   color: #3b2f1f;
   font-size: 1.25rem;
@@ -601,36 +714,57 @@
   font-weight: 900;
 }
 
-.en-autumn-text p {
+.autumn-top-text p {
   margin: 0;
   color: #475569;
   font-size: 0.95rem;
   line-height: 1.75;
 }
 
-.en-autumn-meta {
+.autumn-top-meta {
   margin-top: 12px !important;
   color: #c2410c !important;
   font-weight: 800;
 }
 
+.autumn-top-note {
+  margin-top: 24px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  border: 1px dashed #f59e0b;
+}
+
+.autumn-top-note p {
+  margin: 0;
+  color: #6b4f2a;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+/* スマホ対応 */
 @media (max-width: 900px) {
-  .en-autumn-event {
+  .autumn-top-event {
     margin: 40px 16px;
     padding: 28px 16px 32px;
     border-radius: 24px;
   }
 
-  .en-autumn-cards {
+  .autumn-top-cards {
     grid-template-columns: 1fr;
     gap: 18px;
   }
 
-  .en-autumn-text {
+  .autumn-top-text {
     padding: 18px;
   }
 }
-  </style>
+
+  .news-text{flex:1;min-width:0;}
+  .news-text-title{overflow-wrap:anywhere;}
+  .class-schedule-actions .btn-main{justify-content:center;}
+  .news-highlight-inner:focus-visible,.btn-main:focus-visible{outline:3px solid #007b8a;outline-offset:3px;}
+</style>
 
   <!-- seasonal logo -->
   <script>
@@ -639,7 +773,9 @@
       const mmdd = (today.getMonth() + 1) * 100 + today.getDate();
       let filename = "logo-allseaso.png";
 
-      if (mmdd >= 1206 && mmdd <= 1225) {
+      if (mmdd >= 101 && mmdd <= 107) {
+        filename = "2026NewYear.png";
+      } else if (mmdd >= 1206 && mmdd <= 1225) {
         filename = "logo-christmas.png";
       } else if (mmdd >= 1226 || mmdd <= 202) {
         filename = "logo-winter-pink.png";
@@ -686,217 +822,131 @@
       <a href="/group-training-en.html">Group</a>
       <a href="/mental-training-en.html">Mental</a>
       <a href="/about-en.html">About</a>
-      <span class="lang"><a href="/index.html" hreflang="ja">JP</a></span>
+      <span class="lang"><a href="/" hreflang="ja">JP</a></span>
     </nav>
   </div>
 </header>
 
 <main class="container">
-
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <h1>Move better. Perform better. Stay healthy.</h1>
-
-      <p>
-        From kids sports classes to posture and movement improvement,
-        conditioning, performance development, and support for returning to activity,
-        Brave trainers support each person with care.
-      </p>
-
-      <p>
-        Based in Osaka and also active in Tokyo and Yokohama,
-        we support children, athletes, and adults —
-        as well as dancers and performers such as ballet,
-        traditional Japanese arts, and stage performance.
-      </p>
-
-      <div class="hero-buttons">
-        <a class="btn-main" href="mailto:braveathletesclub@gmail.com">Email us</a>
-        <a class="btn-main secondary" href="/personal-en.html">See Personal Support</a>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1>Move better. Build strength. Stay healthy.</h1>
+        <p>From children's sports classes to athlete conditioning and personal support, we tailor training to each person's stage of development and goals. We focus on posture, range of motion, balance, and muscle function to build a foundation for lifelong movement.</p>
+        <p>Based in Takatsuki, Osaka, we also provide group and personal support in Tokyo and Yokohama. We welcome athletes, adults, and performers, including those involved in ballet, Noh theatre, and traditional Japanese dance.</p>
+        <div class="hero-buttons">
+          <a class="btn-main" href="mailto:braveathletesclub@gmail.com">Email us</a>
+          <a class="btn-main secondary" href="#personal">Explore Personal Support</a>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img id="heroSeasonalLogo" src="/assets/seasonal/logo-allseaso.png" alt="Brave Athletes Club seasonal logo">
       </div>
     </div>
+  </section>
 
-    <div class="hero-logo">
-      <img id="heroSeasonalLogo" src="/assets/seasonal/logo-allseaso.png" alt="Brave Athletes Club seasonal logo">
+  <section id="news">
+    <div class="card">
+      <h2>News</h2>
+      <p>The latest event updates are also available on Facebook.<br>
+        <a href="https://www.facebook.com/BraveAthletesClub/" target="_blank" rel="noopener">View Facebook updates</a>
+      </p>
+      <div class="news-highlight">
+        <a href="/mental-training-athlete-en.html" class="news-highlight-inner">
+          <div class="news-thumb">
+            <img src="/assets/events/2027-01-16-mental-training.png" alt="Mental Training: For Better Performance event flyer" loading="lazy">
+          </div>
+          <div class="news-text">
+            <p class="news-text-label">New</p>
+            <p class="news-text-title">Mental Training Workshop<br>For Better Performance</p>
+            <p class="news-text-meta">Saturday, January 16, 2027 | 7:00–8:00 PM</p>
+            <p class="news-text-meta">For athletes aged 9 and above, coaches, parents, and anyone interested in mental training.</p>
+          </div>
+        </a>
+      </div>
+      <div class="news-highlight">
+        <a href="/mental-training-parent-en.html" class="news-highlight-inner">
+          <div class="news-thumb">
+            <img src="/assets/events/2027-02-20-mental-parent.webp" alt="Parent Coaching Vol. 4 discussion session flyer" loading="lazy">
+          </div>
+          <div class="news-text">
+            <p class="news-text-label">New</p>
+            <p class="news-text-title">Parent Coaching Vol. 4 – Discussion Session<br>Finding Hints for Better Communication</p>
+            <p class="news-text-meta">Saturday, February 20, 2027 | 7:00–8:30 PM</p>
+            <p class="news-text-meta">For parents, teachers, coaches, and anyone supporting children.</p>
+          </div>
+        </a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="about-brave">
-  <div class="card">
-    <h2>About Brave</h2>
-    <p>
-      Brave Athletes Club is a community-based sports and conditioning club
-      supporting children, athletes, and adults through movement, training,
-      and conditioning support.
-    </p>
-    <p>
-      While our main activities are based in Osaka, we also work in Tokyo and Yokohama.
-      In the Kanto area, we mainly provide personal support, while also offering
-      selected group lessons and coaching sessions.
-    </p>
-  </div>
-</section>
-
-<section class="section" id="news">
-  <div class="card">
-    <h2>News</h2>
-    <p>
-      The latest event updates are posted on Facebook.<br>
-      → <a href="https://www.facebook.com/BraveAthletesClub/" target="_blank" rel="noopener">
-        Open Facebook
+  <section id="classes">
+    <h2>Classes</h2>
+    <div class="grid">
+      <a class="card card-link" href="/classes-en.html">
+        <h3>Kids Sports Class</h3>
+        <p>Play-based activities develop fundamental movement skills and help children enjoy being active.</p>
       </a>
-    </p>
-
-    <div class="news-highlight">
-  <a href="/mental-training-parent-en.html" class="news-highlight-inner">
-    <div class="news-thumb">
-      <img src="/assets/events/2026-10-mental-parent.png" alt="Parent Coaching Session">
+      <a class="card card-link" href="/classes-en.html">
+        <h3>Junior Athlete Conditioning</h3>
+        <p>Develop movement quality and build a foundation for reducing injury risk.</p>
+      </a>
+      <a class="card card-link" href="/classes-en.html">
+        <h3>Functional Training Class</h3>
+        <p>Develop power, speed, and stability to support athletic performance.</p>
+      </a>
     </div>
-    <div class="news-text">
-      <p class="news-text-label">New</p>
-      <p class="news-text-title">Parent Coaching Vol.3<br>Finding Hints for Better Communication</p>
-      <p class="news-text-meta">Saturday, October 10, 2026｜7:00–8:00 PM</p>
-      <p class="news-text-meta">For parents, teachers, coaches, and anyone supporting children</p>
-      <p class="news-text-meta">Fee: ¥1,500 / ¥500 off for Brave members</p>
-    </div>
-  </a>
-</div>
-
-    <div class="news-highlight">
-  <a href="/events/20261219-bowling-en.html" class="news-highlight-inner">
-    <div class="news-thumb">
-      <img src="/assets/events/2026-12-19-bowling.png" alt="Christmas Bowling Tournament">
-    </div>
-    <div class="news-text">
-      <p class="news-text-label">New</p>
-      <p class="news-text-title">Christmas Bowling Tournament</p>
-      <p class="news-text-meta">Saturday, December 19, 2026｜3:00–5:00 PM</p>
-      <p class="news-text-meta">Venue: Buster Bowl Hankyu Ibaraki</p>
-      <p class="news-text-meta">A fun Christmas event for children, adults, and seniors.</p>
-    </div>
-  </a>
-</div>
-
-    <section class="en-autumn-event">
-  <div class="en-autumn-head">
-    <span class="en-autumn-label">Autumn Events 2026</span>
-    <h2>Autumn Events</h2>
-    <p>
-      Enjoy movement, play, learning, and connection through our autumn community events.
-    </p>
-  </div>
-
-  <div class="en-autumn-cards">
-   <a class="en-autumn-card sports" href="/events/20261107-sports-en.html">
-  <div class="en-autumn-img">
-    <img src="/assets/events/2026-11-7-sports.png" alt="Autumn Sports Festival">
-  </div>
-
-  <div class="en-autumn-text">
-    <span>Saturday, November 7</span>
-
-    <h3>Autumn Sports Festival</h3>
-
-    <p>
-      A fun sports event for everyone, from young children to adults.
-      Enjoy ball games, recreational activities, and playful challenges together.
-    </p>
-
-    <p class="en-autumn-meta">3:30–5:30 PM</p>
-  </div>
-</a>
-
-    <a class="en-autumn-card karuta" href="/events/20261121-karuta-en.html">
-      <div class="en-autumn-img">
-        <img src="/assets/events/2026-11-21-karuta.png" alt="Casual Karuta Event">
+    <div class="class-schedule-block" style="margin-top:20px;">
+      <h3>Class Schedule</h3>
+      <p>December 2026 – February 2027</p>
+      <a class="class-schedule-image-link" href="/assets/2026-winter-schedule.png" target="_blank" rel="noopener">
+        <img class="class-schedule-image" src="/assets/2026-winter-schedule.png" alt="Class schedule for December 2026 through February 2027 (Japanese)" loading="lazy">
+      </a>
+      <div class="class-schedule-actions">
+        <a class="btn-main secondary" href="/assets/2026-winter-schedule.png" target="_blank" rel="noopener">Enlarge schedule</a>
+        <a class="btn-main" style="background:#f97316;border:none;" href="/assets/2026-autumn-schedule.pdf" download>Download PDF</a>
       </div>
-      <div class="en-autumn-text">
-        <span>Saturday, November 21</span>
-        <h3>Casual Karuta Event</h3>
-        <p>
-          A friendly event where children and adults can enjoy Hyakunin Isshu, disaster-preparedness karuta, and sports karuta.
-        </p>
-        <p class="en-autumn-meta">2:30–4:30 PM</p>
+      <p class="class-schedule-note">The schedule is in Japanese. Please contact us if you need assistance in English.</p>
+    </div>
+  </section>
+
+  <section id="personal">
+    <h2>Personal Support</h2>
+    <p class="lead">We assess posture, joint range of motion, balance, and muscle function to support better movement and performance.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Individual Assessment &amp; Support</h3>
+        <p>Training is tailored to each person's physical condition and goals.</p>
       </div>
-    </a>
-  </div>
-</section>
-<section id="classes">
-  <h2>Classes</h2>
-  <div class="grid">
-    <a class="card card-link" href="/classes-en.html">
-      <h3>Kids Sports Class</h3>
-      <p>Fun, age-appropriate movement activities that build physical literacy.</p>
-    </a>
+      <div class="card">
+        <h3>60 min | Movement Function Support</h3>
+        <p>For improving everyday movement and addressing physical limitations.</p>
+      </div>
+      <div class="card">
+        <h3>75 min | Personal Training</h3>
+        <p>For performance development and more specialized training.</p>
+      </div>
+    </div>
+    <div class="hero-buttons"><a class="btn-main secondary" href="/personal-en.html">Learn more about personal support</a></div>
+  </section>
 
-    <a class="card card-link" href="#news">
-      <h3>Seasonal Clinics &amp; Events</h3>
-      <p>Short-term programs during school holidays and special event periods.</p>
-    </a>
-
-    <a class="card card-link" href="mailto:braveathletesclub@gmail.com">
-      <h3>Outreach Support</h3>
-      <p>Support for schools, teams, and local groups. Please contact us for details.</p>
-    </a>
+  <div class="card">
+    <h3>Group &amp; Team Support</h3>
+    <p>We offer small-group lessons and team conditioning for companies, organizations, sports teams, and parent-child groups. Programs are adapted to the group's goals and size.</p>
+    <a class="btn-main" href="/group-training-en.html">Learn more</a>
   </div>
 
-  <div class="card" style="margin-top:20px;">
-    <h3>Class Schedule</h3>
-    <p>You can view the 2026 class schedule here.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
-      <a class="btn-main secondary" href="/assets/2026-summer-schedule.png" target="_blank" rel="noopener">View as image</a>
-      <a class="btn-main" style="background:#f97316;border:none;" href="/assets/schedule-2026-spring.pdf" download>Download</a>
-    </div>
-  </div>
-</section>
+  <section id="about">
+    <h2>About the Club</h2>
+    <p>Brave Athletes Club supports health and personal growth through sport and physical expression, from childhood to adulthood. Guided by sports science, we value the enjoyment of movement alongside posture, muscle function, conditioning, and performance development.</p>
+    <p>We respect individual differences and support people in building confidence and developing their own abilities, whether in competitive sport, ballet, Noh theatre, or traditional Japanese dance.</p>
+  </section>
 
-<section id="personal">
-  <h2>Personal Support</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>60 min | Conditioning Support</h3>
-      <p>13,200 JPY (tax included) / No travel fee within the service area.</p>
-    </div>
-
-    <div class="card">
-      <h3>75 min | Personal Training</h3>
-      <p>16,500 JPY (tax included) / No travel fee within the service area.</p>
-    </div>
-
-    <div class="card">
-      <h3>Posture &amp; Muscle Function</h3>
-      <p>Support based on careful assessment, with exercises adjusted to each person’s condition and goals.</p>
-    </div>
-  </div>
-</section>
-
-<div class="card">
-  <h3>Group &amp; Team Support</h3>
-  <p>
-    Small group lessons and team conditioning support for companies, organizations,
-    parent-child groups, local groups, and sports teams.
-    Programs are adjusted based on the group’s goals, size, and physical condition.
-  </p>
-  <a class="btn-main" href="/group-training-en.html">Learn More</a>
-</div>
-  
-<section id="about">
-  <h2>About the Club</h2>
-  <p>
-    Brave Athletes Club is a community-based sports and conditioning club
-    supporting children, athletes, and adults through movement, training, and health-focused activities.
-    We value a safe, positive space where everyone can enjoy movement and build confidence step by step.
-  </p>
-</section>
-
-<section id="contact">
-  <h2>Contact</h2>
-  <p>Email: <a href="mailto:braveathletesclub@gmail.com">braveathletesclub@gmail.com</a></p>
-  <p>Facebook: <a href="https://www.facebook.com/BraveAthletesClub/" target="_blank" rel="noopener">See latest updates here</a></p>
-</section>
-
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:braveathletesclub@gmail.com">braveathletesclub@gmail.com</a></p>
+    <p>Facebook: <a href="https://www.facebook.com/BraveAthletesClub/" target="_blank" rel="noopener">See our latest updates</a></p>
+  </section>
 </main>
 
 <footer>
@@ -904,7 +954,7 @@
     <div class="socials">
       <a href="mailto:braveathletesclub@gmail.com">Email</a>
       <a href="https://www.facebook.com/BraveAthletesClub/" target="_blank" rel="noopener">Facebook</a>
-      <a href="/index.html">日本語</a>
+      <a href="/">日本語</a>
     </div>
     <div style="margin-top:8px;">© 2026 Brave Athletes Club</div>
   </div>
